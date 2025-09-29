@@ -4,10 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Animal Detector</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Keep+On+Truckin&display=swap" rel="stylesheet">
+
+  <!-- Milligram CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.min.css">
-  
+
   <style>
-    /* Background styling */
+    /* Background */
     #vanta-bg {
       position: fixed;
       top: 0;
@@ -20,47 +25,112 @@
     /* Page content */
     body {
       text-align: center;
-      margin-top: 50px;
-      color: white;
+      margin: 0;
+      padding: 0;
       font-family: Helvetica, sans-serif;
+      color: #CAEDB8; /* Tea green */
+      min-height: 100vh;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-direction: column;
+      padding-top: 50px;
     }
 
     .container {
       position: relative;
       z-index: 1;
-      padding: 50px;
-      background: rgba(0, 0, 0, 0.5);
+      padding: 50px 30px;
+      background: rgba(17, 26, 25, 0.6); /* Noir de vigne */
       border-radius: 20px;
-      width: 600px;
-      margin: 100px auto;
+      width: 90%;
+      max-width: 600px;
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-family: 'Keep On Truckin', cursive;
+      font-size: 4rem;
+      text-transform: uppercase;
+      color: #ffffff; /* white */
+      margin-bottom: 20px;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    p {
+      font-family: 'Atmosphere', sans-serif;
+      color: #CD9B59; /* Aztec Gold */
+      font-size: 1.3rem;
+      margin-bottom: 30px;
     }
 
     input[type="file"] {
-      margin: 20px 0;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #56694F; /* Ebony */
+      background-color: #284139; /* Emerald Green */
+      color: #CAEDB8; /* Tea Green */
+      cursor: pointer;
+      animation: glow 2s infinite alternate;
+      transition: transform 0.3s ease;
+    }
+
+    input[type="file"]:hover {
+      transform: scale(1.1);
+      animation: steadyGlow 1s infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px #CD9B59; }
+      50% { box-shadow: 0 0 20px #CD9B59; }
+      100% { box-shadow: 0 0 10px #CD9B59; }
+    }
+
+    @keyframes steadyGlow {
+      0% { box-shadow: 0 0 20px #CD9B59; }
+      100% { box-shadow: 0 0 20px #CD9B59; }
     }
 
     button {
-      padding: 10px 20px;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      background: #963F2E; /* Chestnut */
+      color: #CAEDB8; /* Tea Green */
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
     }
+
+    button:hover {
+      background: #BB6830; /* Egyptian Earth */
+      transform: scale(1.1);
+    }
+
   </style>
 </head>
-
 <body>
-  <!-- Background -->
+  <!-- Vanta background -->
   <div id="vanta-bg"></div>
 
-  <!-- Main Content -->
+  <!-- Main content -->
   <div class="container">
     <h1>Animal Detector</h1>
     <p>Upload an image of an animal to detect its type.</p>
     <form action="/predict" method="post" enctype="multipart/form-data">
       <input type="file" name="file" accept="image/*" required>
-      <br>
+      <br><br>
       <button type="submit">Predict</button>
     </form>
   </div>
 
-  <!-- VANTA JS scripts -->
+  <!-- VANTA JS -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.144.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.cells.min.js"></script>
   <script>
@@ -72,10 +142,10 @@
       minHeight: 200.00,
       minWidth: 200.00,
       scale: 1.00,
-      color1: 0x1c8989,
-      color2: 0xa92310,
+      color1: 0x56694F, // Ebony
+      color2: 0x963F2E, // Chestnut
       speed: 3.00
-    })
+    });
   </script>
 </body>
 </html>
