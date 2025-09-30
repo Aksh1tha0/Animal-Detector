@@ -1,3 +1,4 @@
+from pyngrok import ngrok
 from flask import Flask, render_template, request, redirect, url_for
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
@@ -47,4 +48,8 @@ def upload_and_predict():
     return render_template('result.html', prediction=pred_class, filename=filename)
 
 if __name__ == '__main__':
+    # Expose Flask app to the internet
+public_url = ngrok.connect(5000)
+print("Your app is live at:", public_url)
+
     app.run(debug=True)

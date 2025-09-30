@@ -6,7 +6,8 @@
   <title>Animal Detector</title>
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Keep+On+Truckin&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Henny+Penny&display=swap" rel="stylesheet">
+
 
   <!-- Milligram CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.min.css">
@@ -22,7 +23,7 @@
       z-index: -1;
     }
 
-    /* Page content */
+    /* Body */
     body {
       text-align: center;
       margin: 0;
@@ -34,56 +35,64 @@
       justify-content: flex-start;
       align-items: center;
       flex-direction: column;
-      padding-top: 50px;
+      padding-top: 40px;
+      box-sizing: border-box;
     }
 
+    /* Container */
     .container {
       position: relative;
       z-index: 1;
-      padding: 50px 30px;
-      background: rgba(17, 26, 25, 0.6); /* Noir de vigne */
-      border-radius: 20px;
+      padding: 70px 50px;
+      background: rgba(17, 26, 25, 0.65); /* Noir de vigne */
+      border-radius: 25px;
       width: 90%;
-      max-width: 600px;
+      max-width: 750px;
       margin-bottom: 50px;
     }
 
+    /* Title */
     h1 {
-      font-family: 'Keep On Truckin', cursive;
-      font-size: 4rem;
-      text-transform: uppercase;
-      color: #ffffff; /* white */
-      margin-bottom: 20px;
-      animation: pulse 1s infinite;
-    }
+  font-family: 'Henny Penny', cursive;
+  font-size: 7.5rem;
+  font-weight: 900;
+  text-transform: none;
+  color: #ffffff;
+  margin-bottom: 30px;
+  text-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+  animation: pulse 4s infinite;
+}
 
     @keyframes pulse {
       0% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+      50% { transform: scale(1.06); } /* slightly bigger pulse */
       100% { transform: scale(1); }
     }
 
+    /* Instruction text */
     p {
-      font-family: 'Atmosphere', sans-serif;
+      font-family: Helvetica, sans-serif;
+      font-size: 1.8rem; /* bigger for visibility */
       color: #CD9B59; /* Aztec Gold */
-      font-size: 1.3rem;
-      margin-bottom: 30px;
+      margin-bottom: 45px;
     }
 
+    /* File input */
     input[type="file"] {
-      padding: 10px;
-      border-radius: 10px;
+      padding: 18px 12px;
+      border-radius: 12px;
       border: 2px solid #56694F; /* Ebony */
       background-color: #284139; /* Emerald Green */
       color: #CAEDB8; /* Tea Green */
+      font-size: 1.3rem;
       cursor: pointer;
       animation: glow 2s infinite alternate;
       transition: transform 0.3s ease;
     }
 
     input[type="file"]:hover {
-      transform: scale(1.1);
-      animation: steadyGlow 1s infinite alternate;
+      transform: scale(1.05);
+      animation: steadyGlow 1.5s infinite alternate;
     }
 
     @keyframes glow {
@@ -97,29 +106,34 @@
       100% { box-shadow: 0 0 20px #CD9B59; }
     }
 
+    /* Predict button */
     button {
-      padding: 12px 25px;
-      font-size: 1.2rem;
+      padding: 18px 40px; /* bigger button */
+      font-size: 1.35rem;
       background: #963F2E; /* Chestnut */
       color: #CAEDB8; /* Tea Green */
       border: none;
       border-radius: 30px;
       cursor: pointer;
       transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center; /* center text perfectly */
+      margin-top: 25px;
     }
 
     button:hover {
       background: #BB6830; /* Egyptian Earth */
       transform: scale(1.1);
     }
-
   </style>
 </head>
+
 <body>
   <!-- Vanta background -->
   <div id="vanta-bg"></div>
 
-  <!-- Main content -->
+  <!-- Main container -->
   <div class="container">
     <h1>Animal Detector</h1>
     <p>Upload an image of an animal to detect its type.</p>
