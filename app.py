@@ -1,4 +1,3 @@
-from pyngrok import ngrok
 from flask import Flask, render_template, request, redirect, url_for
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
@@ -6,6 +5,7 @@ import numpy as np
 import os
 from werkzeug.utils import secure_filename
 
+# Initialize Flask app
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
@@ -15,21 +15,29 @@ MODEL_PATH = 'animal_classifier_model.h5'
 model = load_model(MODEL_PATH)
 
 # Define the classes your model predicts
-classes = ["Bear", "Bird", "Cat", "Cow", "Deer", "Dog", "Dolphin", "Elephant", "Giraffe", "Horse", "Kangaroo", "Lion", "Panda", "Tiger", "Zebra"]  # Replace with your actual classes
+classes = [
+    "Bear", "Bird", "Cat", "Cow", "Deer", "Dog", "Dolphin",
+    "Elephant", "Giraffe", "Horse", "Kangaroo", "Lion", "Panda", "Tiger", "Zebra"
+]
 
 def model_predict(img_path):
-    """Preprocess image and predict class"""
+    """Preprocess image and predict class with confidence"""
     img = image.load_img(img_path, target_size=(224, 224))  # adjust to your model input
     x = image.img_to_array(img)
     x = np.expand_dims(x, axis=0)
     x = x / 255.0
     preds = model.predict(x)
-    return classes[np.argmax(preds)]
+    pred_index = np.argmax(preds)
+    pred_class = classes[pred_index]
+    confidence = preds[0][pred_index] * 100  # percentage
+    return pred_class, confidence
 
+# Home page
 @app.route('/')
 def index():
     return render_template('index.html')
 
+# Prediction route
 @app.route('/predict', methods=['POST'])
 def upload_and_predict():
     if 'file' not in request.files:
@@ -43,13 +51,12 @@ def upload_and_predict():
     file.save(filepath)
 
     # Predict using the model
-    pred_class = model_predict(filepath)
+    pred_class, confidence = model_predict(filepath)
 
-    return render_template('result.html', prediction=pred_class, filename=filename)
+    return render_template('result.html', prediction=pred_class, confidence=confidence, filename=filename)
 
+# Run the app
 if __name__ == '__main__':
-    # Expose Flask app to the internet
-public_url = ngrok.connect(5000)
-print("Your app is live at:", public_url)
-
-    app.run(debug=True)
+    # Use Render's PORT environment variable if available, else default to 5000
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port)
